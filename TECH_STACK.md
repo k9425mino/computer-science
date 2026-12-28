@@ -2,16 +2,25 @@
 
 개인 프로젝트에서 기본으로 채택하는 기술 스택 정리.
 
+최종 수정일: 2026-12-28
+
 ---
 
 ## AI 에이전트
 
-| 도구 | 모델 | 용도 |
-|---|---|---|
-| ![Claude](https://img.shields.io/badge/Claude_Code-D97757?style=flat&logo=claude&logoColor=white) | Sonnet 5 | 일반적인 구현 / 빠른 반복 개발 |
-| ![Claude](https://img.shields.io/badge/Claude_Code-D97757?style=flat&logo=claude&logoColor=white) | Opus 5 | 복잡한 설계 / 어려운 디버깅 / 대규모 리팩토링 |
-| ![OpenAI](https://img.shields.io/badge/Codex-412991?style=flat&logo=openai&logoColor=white) | GPT-5.6 Terra | 일반적인 개발 / 빠른 구현 / 비용·성능 균형 |
-| ![OpenAI](https://img.shields.io/badge/Codex-412991?style=flat&logo=openai&logoColor=white) | GPT-5.6 Sol | 복잡한 코딩 / 아키텍처 / 어려운 디버깅 / 장시간 작업 |
+| 도구 | 모델 | 입력 / 출력 가격 (100만 토큰) | 장점 | 용도 |
+|---|---|---|---|---|
+| ![Claude](https://img.shields.io/badge/Claude_Code-D97757?style=flat&logo=claude&logoColor=white) | Opus | $4 / $20 | 종합 지능 지수 65로 셋 중 최고, 코드 리뷰 정밀도 38.5% | 기본 개발 전반 / 설계 / 리팩토링 / 코드 리뷰 |
+| ![OpenAI](https://img.shields.io/badge/Codex-412991?style=flat&logo=openai&logoColor=white) | GPT Sol | $2 / $10 | 셋 중 최저가, 리뷰 결함 발견율은 Opus와 같은 75.5% | 비용이 중요한 구현 / 반복 작업 / 교차 리뷰 |
+| ![OpenAI](https://img.shields.io/badge/Codex-412991?style=flat&logo=openai&logoColor=white) | GPT Astra | $8 / $40 | 종합 지능 지수 61, 음성·영상 입력 지원 | 음성·영상이 포함된 작업 / Opus가 막혔을 때 대안 |
+
+**이미지 생성**
+
+| 도구 | 모델 | 장당 가격 | 장점 | 용도 |
+|---|---|---|---|---|
+| ![OpenAI](https://img.shields.io/badge/OpenAI-412991?style=flat&logo=openai&logoColor=white) | GPT Image | 약 $0.08 (고품질 포스터 실측) | 이미지 생성 선호도 1,415점 (Nano Banana 3은 1,356점) | 새 이미지 생성 / 썸네일 / 포스터 |
+| ![Gemini](https://img.shields.io/badge/Gemini-8E75B2?style=flat&logo=googlegemini&logoColor=white) | Nano Banana 3 | $0.034 (1K) / $0.050 (2K) | 부분 편집 시 나머지 영역이 거의 변하지 않음 | 기존 이미지 수정 / 부분 편집 / 배경 제거 |
+
 
 ---
 
@@ -32,6 +41,9 @@
 ![Electron](https://img.shields.io/badge/Electron-191970?style=flat&logo=electron&logoColor=white) ![Tauri](https://img.shields.io/badge/Tauri-24C8DB?style=flat&logo=tauri&logoColor=white)
 
 Electron 또는 Tauri 중 프로젝트 특성에 맞게 선택.
+
+- **Electron**: TypeScript만으로 빠르게 개발 / OS별 화면이 같아야 할 때
+- **Tauri**: 앱 크기와 메모리 사용을 줄이고 싶을 때 (네이티브 로직은 Rust)
 
 ---
 
@@ -57,6 +69,17 @@ Electron 또는 Tauri 중 프로젝트 특성에 맞게 선택.
 | FastAPI | API 서버 |
 | Pydantic | Request/Response 데이터 검증 및 schema |
 | SQLModel | 필요할 경우 추가하는 ORM |
+
+**Rust (선택)**
+
+![Rust](https://img.shields.io/badge/Rust-000000?style=flat&logo=rust&logoColor=white)
+
+기본은 FastAPI, 성능 / 저자원이 중요할 때 Rust 사용.
+
+| 구성 요소 | 설명 |
+|---|---|
+| Axum | API 서버 |
+| SQLx | PostgreSQL 연동 (SQL 직접 작성) |
 
 ---
 
